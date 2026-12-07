@@ -1,6 +1,13 @@
 # no-vibe
 
-Turn your AI coding agent into a tutor. It teaches you, learns your level and adapts to you.
+AI coding agents write the code for you, so you ship things you could not write or explain yourself. no-vibe turns your agent into a tutor: it explains, you do the thinking, and you type every line.
+
+- Reads your project first, so lessons fit your stack and never break what already works.
+- Finds your level with multiple-choice questions and adapts to how you like to learn.
+- Plans a roadmap of chapters, working backward from your goal to what you already know.
+- Gives every section a clear explanation and at least 3 exercises with full code for you to type and run.
+- Saves progress in `.no-vibe/ROADMAP.md`, so any fresh session picks up where you left off.
+- Blocks the agent from writing your project files while a lesson is on.
 
 Works with Claude Code, Codex, opencode, Pi and Antigravity.
 
