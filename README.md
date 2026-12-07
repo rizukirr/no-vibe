@@ -1,29 +1,39 @@
 # no-vibe
 
-AI coding agents write the code for you, so you ship things you could not write or explain yourself. no-vibe turns your agent into a tutor: it explains, you do the thinking, and you type every line.
+**The most valuable investment you can make is in your own brain.**
 
-- Reads your project first, so lessons fit your stack and never break what already works.
-- Finds your level with multiple-choice questions and adapts to how you like to learn.
-- Plans a roadmap of chapters, working backward from your goal to what you already know.
-- Gives every section a clear explanation and at least 3 exercises with full code for you to type and run.
-- Saves progress in `.no-vibe/ROADMAP.md`, so any fresh session picks up where you left off.
-- Blocks the agent from writing your project files while a lesson is on.
+Don't let AI erode your skills. Don't let AI make you dumber. If you spend your precious time watching and waiting for AI to do the work, burning money on AI without gaining anything beyond shipping faster and barely understanding what you've built, you're losing more than you realize.
 
-Works with Claude Code, Codex, opencode, Pi and Antigravity.
+**No-vibe** turns your AI coding assistant into a personal tutor. It teaches at your skill level, adapts to your preferred learning methods, explains concepts in a way that resonates with you, and provides hands-on exercises to reinforce your understanding.
 
-## A lesson
+Works with Claude Code, Codex, OpenCode, Pi, and Antigravity.
+
+> [!TIP]
+> Learning happens when you do:
+> 1. Thinking process.
+> 2. The work yourself.
+>
+> This means you should actively ask questions whenever you don't understand something. You can also ask your AI tutor to restructure its explanations or try a different teaching approach if the current one doesn't work for you.
+
+## How no-vibe works
 
 ```
 /no-vibe i wanna learn about matrix multiplication using assembly
 ```
+1. AI assesses your current understanding of the topic to determine where to start.
+2. AI identifies your learning goals and asks clarifying questions if anything is unclear.
+3. AI creates a `ROADMAP.md` and asks you to review, approve, or suggest changes.
+4. AI asks about your preferred learning methods and adapts its teaching approach accordingly.
+5. Start learning!
 
-1. If you are in a project, the agent reads it first, so the lesson fits your stack and never breaks what already works.
-2. It finds your level with a few multiple-choice questions, and asks how you like to learn: code first, explanation first or a mix.
-3. It agrees a one-sentence goal with you.
-4. It researches your goal, looking at existing roadmaps and references, then works backward from your goal to what you already know and writes a roadmap of chapters for you to approve. Each chapter is required or optional, and before an optional one the agent explains it and lets you choose to do it or skip it.
-5. When a chapter begins, it plans the chapter's sections. Each section says why it is needed, gives a structured explanation with visuals that show how to think about it, then at least 3 exercises with the full code shown for you to type and run. The code carries short comments that say why each part is written that way, and the agent traces how the input becomes the output you see when you run it. New ideas start from the most naive version you can write by hand and improve step by step toward the tools people really use, and you run both versions to see the difference. Whenever the agent refers to an earlier section, it recaps it in a sentence and says how it connects, so you never have to scroll up.
-6. Each chapter ends with a check, such as finding a bug or predicting output, and the agent re-explains what you miss.
-7. For a goal in your project, the last chapters guide you to type the real feature into your own code.
+AI guides you step by step, marks each completed step, and provides a summary of what you've learned. This allows you to continue seamlessly even if you switch AI agents or your current agent loses its context.
+
+> [!NOTE]
+> No-vibe's philosophy is simple: **Learning is a marathon, not a sprint.**
+>
+> Each chapter is dynamically broken down into small, sequential steps. AI can add more steps and exercises if you need additional practice or reduce them if you've already demonstrated sufficient understanding.
+>
+> Learning should be flexible and adapt to your progress, not force you to follow a rigid roadmap.
 
 Progress is saved in `.no-vibe/ROADMAP.md`: the roadmap, what each section taught you, and your notes on how you want to be taught, such as "write less text". `/no-vibe on` picks up where you left off, even in a fresh session.
 
