@@ -54,3 +54,6 @@ jobs:
 
       - name: test_manifests
         run: node tests/test_manifests.mjs
+
+      - name: test_install
+        run: node tests/test_install.mjs

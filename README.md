@@ -39,6 +39,33 @@ Progress is saved in `.no-vibe/ROADMAP.md`: the roadmap, what each section taugh
 
 ## Install
 
+With Node 24 or newer:
+
+```bash
+npx no-vibe
+```
+
+It finds the coding agents on your PATH (Claude Code, Codex, opencode, Pi and Antigravity), lets you pick which ones to install into, all checked by default, and runs each agent's own install command. `npx no-vibe --yes` installs into every agent found without asking.
+
+## Commands
+
+Codex uses `$` instead of `/`.
+
+<!-- no-vibe:generated:commands -->
+| Command | Effect |
+|---|---|
+| `/no-vibe [on\|off\|<topic>]` | Learning mode. Use ONLY when `.no-vibe/active` exists at the project root or the user invoked `/no-vibe`. The agent teaches in chat and never writes project files. Every reply starts with the header `[no-vibe] Step: <context\|level\|goal\|roadmap\|learn\|exercise\|check> · Chapter: <n/total\|-> · Section: <k\|-> · Exercise: <k\|->`. |
+| `/no-vibe-btw <task>` | One-shot escape hatch to temporarily disable no-vibe write guard for a single scoped task, then restore the marker. |
+<!-- /no-vibe:generated -->
+
+## The write guard
+
+While no-vibe is on, a hook refuses file writes and shell writes outside `.no-vibe/` (shell commands may also write to `/tmp`). It catches an agent that slips, but it is not a sandbox: some shell forms get past it, such as a variable inside a path or a build tool that writes files itself. no-vibe relies on the agent following the skill, and the guard catches it when it does not.
+
+## Manual install
+
+Without Node 24, install into each agent by hand.
+
 Claude Code, then restart it:
 
 ```
@@ -72,21 +99,6 @@ opencode v2, with `bash` on PATH: add the plugin to `opencode.json`, then run `o
   "plugin": ["no-vibe@git+https://github.com/rizukirr/no-vibe.git"]
 }
 ```
-
-## Commands
-
-Codex uses `$` instead of `/`.
-
-<!-- no-vibe:generated:commands -->
-| Command | Effect |
-|---|---|
-| `/no-vibe [on\|off\|<topic>]` | Learning mode. Use ONLY when `.no-vibe/active` exists at the project root or the user invoked `/no-vibe`. The agent teaches in chat and never writes project files. Every reply starts with the header `[no-vibe] Step: <context\|level\|goal\|roadmap\|learn\|exercise\|check> · Chapter: <n/total\|-> · Section: <k\|-> · Exercise: <k\|->`. |
-| `/no-vibe-btw <task>` | One-shot escape hatch to temporarily disable no-vibe write guard for a single scoped task, then restore the marker. |
-<!-- /no-vibe:generated -->
-
-## The write guard
-
-While no-vibe is on, a hook refuses file writes and shell writes outside `.no-vibe/` (shell commands may also write to `/tmp`). It catches an agent that slips, but it is not a sandbox: some shell forms get past it, such as a variable inside a path or a build tool that writes files itself. no-vibe relies on the agent following the skill, and the guard catches it when it does not.
 
 ## License
 

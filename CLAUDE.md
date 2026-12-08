@@ -54,4 +54,5 @@ bash tests/test_escape_hatch.sh
 bash tests/test_contract_injection.sh
 node tests/test_guard_parity.mjs
 node tests/test_manifests.mjs
+node tests/test_install.mjs
 ```

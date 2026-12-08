@@ -30,6 +30,9 @@
   "engines": {
     "node": ">=24"
   },
+  "bin": {
+    "no-vibe": "./bin/install.mjs"
+  },
   "scripts": {
     "generate": "node bin/generate.mjs",
     "check": "node bin/generate.mjs --check"
@@ -45,6 +48,7 @@
     "INSTALL.pi.md",
     "LICENSE",
     "README.md",
+    "bin/install.mjs",
     "commands/",
     "hooks.json",
     "hooks/",
