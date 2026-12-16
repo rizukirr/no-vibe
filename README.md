@@ -6,6 +6,13 @@
 
 Works with Claude Code, Codex, OpenCode, Pi, and Antigravity.
 
+> [!NOTE]
+> No-vibe's philosophy is simple: **Learning is a marathon, not a sprint.**
+>
+> Each chapter is dynamically broken down into small, sequential steps. AI can add more steps and exercises if you need additional practice or reduce them if you've already demonstrated sufficient understanding.
+>
+> Learning should be not rush, flexible and adapt to your progress, not force you to follow a rigid roadmap.
+
 ## How no-vibe works
 
 ```
@@ -18,13 +25,6 @@ Works with Claude Code, Codex, OpenCode, Pi, and Antigravity.
 5. Start learning!
 
 AI guides you step by step, marks each completed step, and provides a summary of what you've learned. This allows you to continue seamlessly even if you switch AI agents or your current agent loses its context.
-
-> [!NOTE]
-> No-vibe's philosophy is simple: **Learning is a marathon, not a sprint.**
->
-> Each chapter is dynamically broken down into small, sequential steps. AI can add more steps and exercises if you need additional practice or reduce them if you've already demonstrated sufficient understanding.
->
-> Learning should be flexible and adapt to your progress, not force you to follow a rigid roadmap.
 
 Progress is saved in `.no-vibe/ROADMAP.md`: the roadmap, what each section taught you, and your notes on how you want to be taught, such as "write less text". `/no-vibe on` picks up where you left off, even in a fresh session.
 
