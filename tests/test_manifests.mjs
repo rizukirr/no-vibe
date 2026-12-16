@@ -11,6 +11,10 @@ const json = file => JSON.parse(read(file))
 const config = json('no-vibe.config.json')
 const hooks = json('hooks/hooks.json').hooks
 
+// OpenCode resolves configured local package directories through exports.
+assert.equal(json('package.json').exports?.['.'], './.opencode/no-vibe/index.js')
+assert.ok(!existsSync(path.join(root, '.opencode/plugins/no-vibe.js')), 'package entrypoint is not auto-discovered')
+
 // Codex loads hooks only from a path, never from an inline object.
 assert.equal(json('.codex-plugin/plugin.json').hooks, './hooks/hooks.json')
 assert.equal(json('.claude-plugin/plugin.json').hooks, undefined)

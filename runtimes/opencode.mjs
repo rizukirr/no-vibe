@@ -110,7 +110,7 @@ function installDoc(config) {
 
 export function emit(model) {
   const files = {
-    '.opencode/plugins/no-vibe.js': plugin(model),
+    '.opencode/no-vibe/index.js': plugin(model),
     '.opencode/INSTALL.md': installDoc(model.config),
   }
   for (const skill of model.skills.filter(s => s.command)) {
@@ -120,7 +120,10 @@ export function emit(model) {
 }
 
 export function pkg() {
-  return { main: './.opencode/plugins/no-vibe.js' }
+  return {
+    main: './.opencode/no-vibe/index.js',
+    exports: { '.': './.opencode/no-vibe/index.js' },
+  }
 }
 
 export function ships() {

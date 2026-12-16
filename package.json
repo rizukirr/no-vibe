@@ -56,7 +56,10 @@
     "rules/",
     "skills/"
   ],
-  "main": "./.opencode/plugins/no-vibe.js",
+  "main": "./.opencode/no-vibe/index.js",
+  "exports": {
+    ".": "./.opencode/no-vibe/index.js"
+  },
   "pi": {
     "skills": [
       "./skills"

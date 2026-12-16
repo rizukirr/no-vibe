@@ -53,7 +53,7 @@ function claude(c, cwd) {
 }
 
 async function loadOpencode(location) {
-  const { default: plugin } = await import(path.join(root, '.opencode/plugins/no-vibe.js'))
+  const { default: plugin } = await import(path.join(root, '.opencode/no-vibe/index.js'))
   const hooks = {}
   await plugin.setup({
     location,
