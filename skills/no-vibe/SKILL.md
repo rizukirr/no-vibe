@@ -197,7 +197,7 @@ Before the first exercise of the book, ask once where the user wants to practice
 - In an existing project, offer `.no-vibe/practice/`, a separate folder such as `~/<topic>-practice`, and the open option. First check the project's build, test and workspace config for anything that would pick up `.no-vibe/practice/`, such as a workspace members glob or an include pattern that matches dot folders. If something would, offer the outside folder first.
 - In an empty folder or with no project, offer the current folder and the open option.
 
-Use that folder in every command you give. Never tell the user to make or enter a folder they do not need.
+Give the simplest command that works from where the user already is: relative paths, no `cd` into the folder they are in, and no flag or extra tool the project does not need. Add one only after the simple command fails, and say why. Save `practice:` as a relative path when it is inside the current folder. Never tell the user to make or enter a folder they do not need.
 
 One file per chapter. When a chapter begins, name one file in the practice folder for it, in the language's naming style, such as `ch2_matmul.py`. A prerequisite chapter such as 1.1 gets its own file. Every exercise in the chapter changes that file, the file runs after every exercise, and when the chapter ends it is one complete program that runs. Exercises are standalone practice in the practice folder, never typed into the project. With a `project.md`, they use the same stack and versions, and in a project-goal book they use the project's names and style where they can.
 
