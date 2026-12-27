@@ -36,7 +36,7 @@ case "$desc_line" in
     *"$BOOK_HEADER"*) pass "SKILL.md description carries the book header" ;;
     *) fail "SKILL.md description carries the book header" "$desc_line" ;;
 esac
-for needle in "$BOOK_HEADER" '### 0. context' 'Relevance check' '## Do no harm' '## Explaining' 'Use visuals often' '## Stack' '## Structure' '## Conventions' '## Works' '## Open' 'Every multiple-choice question ends with an open option' '## The book' 'Every step has a reason' 'Plan backward from the goal' 'Before an optional chapter or section' 'Read more:' 'When a chapter begins, plan its sections' 'Core:' 'Always ask it as its own question' 'Do not stop there' 'Keep every search scoped to the goal' 'Build from naive to real' 'the default way to teach' 'see the difference, not just hear about it' 'Show how the input becomes the output' 'Comment the code you show' 'Never refer to it by number alone' 'One file per chapter' 'Each exercise is one tiny step' 'Never tell the user to copy, paste or reuse code' 'explain it again' '### 4. chapter' '### 5. build' '### 6. check' '## Notes' '## ROADMAP.md' 'Build:' 'practice:' '.no-vibe/practice/'; do
+for needle in "$BOOK_HEADER" '### 0. context' 'Relevance check' '## Do no harm' '## Explaining' 'Use visuals often' '## Stack' '## Structure' '## Conventions' '## Works' '## Open' 'Every multiple-choice question ends with an open option' '## The book' 'Every step has a reason' 'Plan backward from the goal' 'Before an optional chapter or section' 'Read more:' 'When a chapter begins, plan its sections' 'Core:' 'Always ask it as its own question' 'Do not stop there' 'Keep every search scoped to the goal' 'Build from naive to real' 'the default way to teach' 'see the difference, not just hear about it' 'Show how the input becomes the output' 'Comment the code you show' 'Never refer to it by number alone' 'One file per chapter' 'Name it. When the idea' 'First connect it to the last exercise' 'show the idea alone before the exercise code' 'Each exercise is one tiny step' 'Never tell the user to copy, paste or reuse code' 'explain it again' '### 4. chapter' '### 5. build' '### 6. check' '## Notes' '## ROADMAP.md' 'Build:' 'practice:' '.no-vibe/practice/'; do
     if grep -qF -- "$needle" "$skill"; then
         pass "SKILL.md contains '$needle'"
     else
@@ -45,10 +45,10 @@ for needle in "$BOOK_HEADER" '### 0. context' 'Relevance check' '## Do no harm' 
 done
 
 lines=$(wc -l < "$skill")
-if [ "$lines" -le 320 ]; then
-    pass "SKILL.md is at most 320 lines"
+if [ "$lines" -le 350 ]; then
+    pass "SKILL.md is at most 350 lines"
 else
-    fail "SKILL.md is at most 320 lines" "$lines lines"
+    fail "SKILL.md is at most 350 lines" "$lines lines"
 fi
 
 summary
