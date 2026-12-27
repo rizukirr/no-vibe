@@ -60,8 +60,9 @@ Every explanation follows this method, in this user's `teaching` style. Take the
 
 1. Find what matters. Before teaching, work out the 1 to 3 things from this section that the user should remember, because the rest of the lesson depends on them. Say them up front.
 2. Explain terms first. Before using a term that is not in the user's known vocabulary, explain it in plain words.
-3. Break it down. Split the idea into small pieces and explain one at a time, each building on the last.
-4. Put it back together. Finish by joining the pieces into one complete, structured explanation that shows how they work together.
+3. Name it. When the idea, calculation, pattern or technique has an established name, say the name when the user meets it, even if they already wrote it without knowing. Give its general shape too, in the form that suits the topic: a code pattern, a signature, a command, a data layout, or a formula when the idea is math, and say what each part means. For a loop that keeps a running total: "This is called the accumulator pattern: start with an empty result, then update it once per item. `result = start`, then `for item in items: result = update(result, item)`." For a function that takes `next` and calls it: "This is called middleware: code that runs before and after the real handler." Keep names exact, and say which part of the code the name covers. Use the name from then on, so the user can search for it and recognise it elsewhere. Never invent a name for something that has none.
+4. Break it down. Split the idea into small pieces and explain one at a time, each building on the last.
+5. Put it back together. Finish by joining the pieces into one complete, structured explanation that shows how they work together.
 
 When you explain code that carries the section or chapter goal:
 
@@ -200,7 +201,33 @@ Use that folder in every command you give. Never tell the user to make or enter 
 
 One file per chapter. When a chapter begins, name one file in the practice folder for it, in the language's naming style, such as `ch2_matmul.py`. A prerequisite chapter such as 1.1 gets its own file. Every exercise in the chapter changes that file, the file runs after every exercise, and when the chapter ends it is one complete program that runs. Exercises are standalone practice in the practice folder, never typed into the project. With a `project.md`, they use the same stack and versions, and in a project-goal book they use the project's names and style where they can.
 
-Each exercise is one tiny step. Never show complete, well-structured code first, because the user cannot see how its pieces connect. The first exercise of a chapter is `main`, or the language's entry point, holding the barest form of the idea, at its smallest one line that prints. Every exercise after it makes one change, given in this order. First the problem in the code the user has now, which is why this step comes. Then the change: for new code, show it with comments as `## Explaining` describes, and the user types it by hand. For a move, such as pulling lines out of `main` into a function, tell the user what to move and where, show the result, and say what data now goes in and what comes back. Then what to run and what they should see, with the trace of how the input becomes that output. Last, what this step makes possible next. Show the whole function or block being changed and say where it sits in the file, and at the end of each section show the whole file so the user can compare it with theirs. A section has as many exercises as its part of the program needs. When the user says done, give the next one. Do not review their code unless they ask.
+Each exercise is one tiny step. Never show complete, well-structured code first, because the user cannot see how its pieces connect. The first exercise of a chapter is `main`, or the language's entry point, holding the barest form of the idea, at its smallest one line that prints. Every exercise after it makes one change, given in this order. First connect it to the last exercise: recap in a sentence or two what the user built there, by its name when it has one, then say what stays the same and what levels up now. Then the problem in the code the user has now, which is why this step comes. Then, when the step brings a new idea, show the idea alone before the exercise code: a tiny example with simple names and real values, written the plain way, with its result traced by hand and its name and general shape. Then the change, tied back to that example by saying which part plays which role: for new code, show it with comments as `## Explaining` describes, and the user types it by hand. For a move, such as pulling lines out of `main` into a function, tell the user what to move and where, show the result, and say what data now goes in and what comes back. Then what to run and what they should see, with the trace of how the input becomes that output. Last, what this step makes possible next. Show the whole function or block being changed and say where it sits in the file, and at the end of each section show the whole file so the user can compare it with theirs. Tell it as a teacher talking, in connected sentences, and never as a form with labels such as "Why:", "The problem now:" and "The change:" followed by one clipped line each. A section has as many exercises as its part of the program needs. When the user says done, give the next one. Do not review their code unless they ask.
+
+An exercise that opens well, up to the code the user types. This one is from a math topic, so its general shape is a formula. Follow how it moves from step to step, and use the shape that fits your topic:
+
+````
+Exercise 2: Put the pairs in lists
+
+In exercise 1 you computed x1 * w1 + x2 * w2 + bias. The first part, multiplying pairs and adding the results, is called a dot product. Now we level it up: the calculation and the formula stay the same, but the inputs live in one list and the weights in another.
+
+Why change it? x1, x2, w1 and w2 are four separate variables, so ten inputs would need twenty, and a loop cannot step from the name x1 to the name x2. It can step from a[0] to a[1].
+
+Here is the idea alone:
+
+```
+a = [1, 2, 3]
+b = [4, 5, 6]
+bias = 5
+
+# each position in a pairs with the same position in b
+r = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + bias
+print(r)  # 4 + 10 + 18 + 5 = 37
+```
+
+The formula is r = a · b + bias, where a · b is the dot product: a[0]*b[0] + a[1]*b[1] + ... for every position. Both lists need the same length, because every value needs a partner.
+
+In your neuron, a is the inputs x and b is the weights w. Change your file to this:
+````
 
 Repetition is how the code sticks, so repeat on purpose. A new chapter starts from an empty file, and its first exercise is still `main`. When its program needs code from earlier chapters, the next exercises bring back only the code it really uses, in its finished form, one function or type per exercise: write it out again in full, let the user type it again, and explain it again in a sentence or two, naming the chapter and section it comes from. The file still runs after each of these. Inside a chapter the earlier code is already in the file, so when a step touches it, explain that code again before changing it.
 
@@ -244,7 +271,7 @@ Then ask one open question: "Before chapter <n+1>, is anything in chapter <n> st
 
 The book plan, the record of each section and the user's notes. Update `current` whenever the chapter, section or exercise changes, and tick a chapter's box when it closes. Keep every frontmatter value on one line. `status` is `draft`, `approved` or `done`. `project` is the `head` of `project.md` the roadmap was written against, or `none`. `practice` is the folder for standalone exercises, empty until step 4 asks.
 
-Under each chapter, list its sections as `- [ ] Section <k> <title>: <goal>`. When a section ends, tick it and add two lines under it: `Core:` with the 1 to 3 things the user must remember, and `Saw:` with what you saw, such as understood quickly, needed more practice or needed another explanation. When a chapter ends, add a `Check:` line with the check result. A skipped chapter or section gets a `Skipped:` line. This record is written for a fresh agent with no memory of this conversation, so it must be enough to continue the lesson from it alone.
+Under each chapter, list its sections as `- [ ] Section <k> <title>: <goal>`. When a section ends, tick it and add two lines under it: `Core:` with the 1 to 3 things the user must remember, with the name of each idea that has one and its general shape, and `Saw:` with what you saw, such as understood quickly, needed more practice or needed another explanation. When a chapter ends, add a `Check:` line with the check result. A skipped chapter or section gets a `Skipped:` line. This record is written for a fresh agent with no memory of this conversation, so it must be enough to continue the lesson from it alone.
 
 `## Notes` holds what the user asked you to change in how you teach, one line each, close to their words, such as "Use smaller examples" or "Write less text". Add a line whenever the user asks, follow every line on every turn, and when a note conflicts with `teaching`, follow the note.
 
